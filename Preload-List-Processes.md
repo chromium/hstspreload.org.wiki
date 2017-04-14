@@ -36,7 +36,7 @@ Command:
 
     hstspreload scan-pending
 
-3. Take all domains that have an empty list of errors (keeping them sorted by name), and add them before the `END OF BULK ENTRIES` section of [`net/http/transport_security_state_static.json`](https://cs.chromium.org/chromium/src/net/http/transport_security_state_static.json)
+3. Take all domains that have an empty list of errors, and add them before the `END OF BULK ENTRIES` section of [`net/http/transport_security_state_static.json`](https://cs.chromium.org/chromium/src/net/http/transport_security_state_static.json) in alphabetical order.
 4. Update the list using the steps in the `Updating the Chromium preload list` section.
 
 # Manual HSTS entries
