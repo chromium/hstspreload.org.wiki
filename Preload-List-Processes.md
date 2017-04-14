@@ -20,7 +20,7 @@ Command:
 
     git cl upload --gerrit
 
-## Bulk HSTS entries
+# Bulk HSTS entries
 
 In order to add pending domains from [`hstspreload.org/api/v2/pending`](https://hstspreload.org/api/v2/pending):
 
@@ -36,26 +36,91 @@ Command:
 
     hstspreload scan-pending
 
-4. Take all domains with no errors (keeping them sorted by name), and add them before the `END OF BULK ENTRIES` section of [`net/http/transport_security_state_static.json`](https://cs.chromium.org/chromium/src/net/http/transport_security_state_static.json)
-5. Update the list using the steps in the `Updating the Chromium preload list` section.
+3. Take all domains with no errors (keeping them sorted by name), and add them before the `END OF BULK ENTRIES` section of [`net/http/transport_security_state_static.json`](https://cs.chromium.org/chromium/src/net/http/transport_security_state_static.json)
+4. Update the list using the steps in the `Updating the Chromium preload list` section.
+
+# Manual HSTS entries
+
+We strongly encourage site operators to preload using the automated form at https://hstspreload.org/ – it instantly checks for requirements and best-practices, and allows submitting entries directly. At a rate approaching thousands of submissions per month, this also saves a lot of email for the preload list maintainer.
+
+There are various reasons site operators might not be able to meet the automated requirements. Usually, the site *should* be updated to meet them, but sometimes we need to accommodate exceptions.
+
+## Requirements for manual HSTS entries
+
+Each entry in the preload list takes up space in the browser binary, and each manual requires manual maintenance work (must be added by hand, and can't be pruned automatically). Therefore, we need to be conservative about allowing exceptions:
+
+- Preloading the site should have some benefit to users. Valid examples of this are:
+  - Sites with many users.
+  - Security-sensitive sites (esp. banks)
+- There should be a *technical* reason the site can't meet the automated requirements.
+- Unless there is high user benefit, we should not preload a large number of subdomains for a given domain.
+
+A site should also pass as many requirement as possible, with a specific reason for each requirement that cannot be met. To check requirements, use the form at [`hstspreload.org`](https://hstspreload.org), or use the commandline tool:
+
+    hstspreload preloadabledomain example.com
+
+Examples of valid reasons:
+
+- An old site can't move their top domain to `includeSubDomains` at once, and temporary wants to preload sensitive subdomains. (In this case, it's also fine to add an entry for the eTLD+1 without `includeSubDomains`)
+- The preload list scanner has a bug that prevents connecting to a domain. (It was [incompatible with some HTTP/2 sites](https://github.com/chromium/hstspreload.org/issues/57) for half a year.) In this case, if Chrome and [SSL Labs](https://www.ssllabs.com/ssltest/) can connect to the site and verify that it has reasonable modern TLS support, the requirements can be checked manually. Sometimes running `hstspreload +d` locally on Mac/Linux allows checking domains that the live `hstspreload.org` site fails on.
+- The public suffix list data used by the requirements scanner is stale, and we need to waive a spurious `internal.domain.name.cannot_compute_etld1` error.
+- A university department wants to preload their subdomain even if the university domain is not an eTLD+1.
+- An eTLD operator wants to preload an entire eTLD. We like this! (It's just not automated.)
+
+The following are NOT valid reasons:
+
+- Skipping any requirements for performance reasons. (It is possible to write a performant site that meets all requirements).
+  - In particular, we will not support waiving a `redirects.http.first_redirect.insecure` error for any new entries until [Chromium issue #626180](https://bugs.chromium.org/p/chromium/issues/detail?id=626180) has a solution.
+- A site operator wants to preload a domain without `includeSubDomains`, and cannot provide an example of a subdomain that is not ready for preloading (must include a good technical reason for why supporting HTTPS for it is difficult).
+- A site operator doesn't want to meet certain requirements, and cannot articulate why.
 
 # Removals
 
 Removal requests are sent to [the contact address at the bottom of hstspreload.org](https://hstspreload.org/#contact). People with `@chromium.org` can access these [in the corresponding Google Group](
 https://groups.google.com/a/chromium.org/forum/#!forum/hstspreload). The preload list maintainer should subscribe and respond to these emails regularly.
 
-If a domain passes the removal requirements, it can be removed from the preload list using the `Updating the Chromium preload list` steps above.
+If a domain passes the removal requirements, it can be removed from the preload list using the `Updating the Chromium preload list` steps above. Until [Chromium issue #595493](https://bugs.chromium.org/p/chromium/issues/detail?id=595493) is fixed, the removals for a given Chromium release should be batched once per release, and landed immediately before the additions for that release. If the removal commit is a *clean merge* into the previous release, also merge it into the previous release as soon as it has baked on Canary.
 
 ## Removal Requirements
 
-The [preferred way to validate a removal request](https://hstspreload.org/#removal) is to check that the site is no longer asking to be preloaded. Since headers sometimes get dropped due to bugs, we currently require:
+The [preferred way to validate a removal request](https://hstspreload.org/#removal) is to check that the site is no longer asking to be preloaded. Since headers sometimes get dropped due to bugs, we currently require that the response from the root path includes an `Strict-Transport-Security` header that is valid, but does *not* include the `preload` directive.
 
-- The response from the root path includes an `Strict-Transport-Security` header that is valid, but does *not* include the `preload` directive.
+This can be checked using the `hstspreload` commandline tool as follows:
+
+    hstspreload removabledomain example.com
 
 If a site does not support HTTPS at all anymore, there are alternative methods of validation. These should be avoided when possible, especially if the site still responds over HTTPS or if it appears to be a high-profile domain.
 
 - DNS validation (see below).
 - An email sent to the `whois` contact email address (and no one else) asking the site owner to verify the request.
+
+# Preloading misc. security mechanisms
+
+The Chromium preload list includes experimental security mechanisms like `expect_ct` and `expect_staple`. Our rough policy right now is to accept roughly the first 100 domains requested for each mechanism. (If we reach 100 domains for a given mechanism, we should evaluate whether we want to support
+
+## Requirements for preloading misc. security mechanisms
+
+If there is no standardized header for new security mechanism, we want to avoid creating a de facto standard. Use DNS validation for now.
+
+# Preloaded HPKP (pinning) entries
+
+HPKP preloading requests are rare. There are no restrictions on who can request to be pinned in Chrome, but the pins do not propagate to other browsers, and we do not advertise preloaded pinning widely because it can completely break a site in Chrome (this [happened with crypto.cat](https://bugs.chromium.org/p/chromium/issues/detail?id=446240)) and we do not want to do emergency merges.
+You can find an example for `swehackCom` as part of `https://codereview.chromium.org/2008043003`.
+
+## Preloaded HPKP requirements
+
+Since these are rare, they are judged on a case-by-case basis. The following requirements apply:
+
+- The site operator understands the following:
+  - How to generate and use a [leaf key backup pin](https://scotthelme.co.uk/guidance-on-setting-up-hpkp/#pinningtheleaf).
+  - Changing to certificate outside the pinset will completely prevent users in Chrome from accessing the site.
+  - Removing a preloaded pinset will take several months.
+- The site should be serving a `Public-Key-Pins` header with the pinset they want to pin in Chrome.
+- The request comes from the site operator.
+  - If the site is serving a `Public-Key-Pins` header, this should be done by adding the `preload` directive to it.
+  - Else, DNS validation (see below) is okay.
+
+We prefer pinning domains with many users and security-savvy development teams, but we also allow more casual web security enthusiasts to pin a moderate number of domains.
 
 # DNS Validation
 
