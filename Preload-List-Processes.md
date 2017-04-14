@@ -49,7 +49,7 @@ There are various reasons site operators might not be able to meet the automated
 
 Each entry in the preload list takes up space in the browser binary, and each manual requires manual maintenance work (must be added by hand, and can't be pruned automatically). Therefore, we need to be conservative about allowing exceptions:
 
-- Preloading the site should have some benefit to users. We're fairly lenient about this for normal HSTS preloading, but good examples of this are:
+- Preloading the site should have some benefit to users. Good examples of this are:
   - Sites with many users.
   - Security-sensitive sites (esp. banks)
 - There should be a *technical* reason the site can't meet the automated requirements.
