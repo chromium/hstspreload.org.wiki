@@ -51,7 +51,7 @@ Each entry in the preload list takes up space in the browser binary, and each ma
 
 - Preloading the site should have some benefit to users. Good examples of this are:
   - Sites with many users.
-  - Security-sensitive sites (esp. sites with private user content or finance websites).
+  - Security- or privacy-sensitive sites (e.g. banks, health sites, shopping sites, social networks).
 - There should be a *technical* reason the site can't meet the automated requirements.
 - Unless there is high user benefit, we should not preload a large number of subdomains for a given domain.
 
