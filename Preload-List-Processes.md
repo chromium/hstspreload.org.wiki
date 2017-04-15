@@ -97,7 +97,7 @@ If a site does not support HTTPS at all anymore, there are alternative methods o
 
 # Preloading misc. security mechanisms
 
-The Chromium preload list includes experimental security mechanisms like `expect_ct` and `expect_staple`. Our rough policy right now is to accept roughly the first 100 domains requested for each mechanism. (If we reach 100 domains for a given mechanism, we should evaluate whether we want to support
+The Chromium preload list includes experimental security mechanisms like `expect_ct` and `expect_staple`. Our rough policy right now is to accept roughly the first 100 domains requested for each mechanism. (If we reach 100 domains for a given mechanism, we should evaluate whether the mechanism in its current form warrants support for preloading many more domains.)
 
 ## Requirements for preloading misc. security mechanisms
 
