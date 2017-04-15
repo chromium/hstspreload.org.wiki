@@ -140,4 +140,4 @@ Command:
 
 2. Ask the requester to add a temporary DNS `TXT` record for the domain in question, with the value `Preload List Validation for [domain name]: [token goes here]`
 
-Note that since DNS queries are generally not authenticated using a strong security mechanism, verifying headers over HTTPS is preferred whenever possible.
+Note that since DNS responses are generally not authenticated using a strong security mechanism, verifying headers over HTTPS is preferred whenever possible.
