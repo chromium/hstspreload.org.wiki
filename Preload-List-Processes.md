@@ -117,7 +117,7 @@ You can find an example of a recent HPKP preload addition for `swehackCom` as pa
 
 Since these are rare, they are judged on a case-by-case basis. The following requirements apply:
 
-- The site operator understands the following:
+- The site operator understands:
   - How to generate and use a [leaf key backup pin](https://scotthelme.co.uk/guidance-on-setting-up-hpkp/#pinningtheleaf).
   - Changing to certificate outside the pinset will completely prevent users in Chrome from accessing the site.
   - Removing a preloaded pinset will take several months.
