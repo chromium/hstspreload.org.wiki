@@ -105,8 +105,13 @@ If there is no standardized header for new security mechanism, we want to avoid 
 
 # Preloaded HPKP (pinning) entries
 
-HPKP preloading requests are rare. There are no restrictions on who can request to be pinned in Chrome, but the pins do not propagate to other browsers, and we do not advertise preloaded pinning widely because it can completely break a site in Chrome (this [happened with crypto.cat](https://bugs.chromium.org/p/chromium/issues/detail?id=446240)) and we do not want to do emergency merges.
-You can find an example for `swehackCom` as part of `https://codereview.chromium.org/2008043003`.
+HPKP preloading requests are rare. There are no restrictions on who can request to be pinned in Chrome, but:
+
+- the pins do not propagate to other browsers, 
+- we do not advertise preloaded pinning widely because it can completely break a site in Chrome (this [happened with crypto.cat](https://bugs.chromium.org/p/chromium/issues/detail?id=446240)), and
+- we do not want support emergency Chrome fixes for sites that break like this.
+
+You can find an example of a recent HPKP preload addition for `swehackCom` as part of `https://codereview.chromium.org/2008043003`.
 
 ## Preloaded HPKP requirements
 
