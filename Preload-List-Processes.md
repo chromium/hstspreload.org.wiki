@@ -138,4 +138,4 @@ Command:
 
     openssl rand -hex 16
 
-2. Ask the requestor for a DNS `TXT` record for the domain in question, with the value `Preload List Validation: [token goes here]`
+2. Ask the requester for a DNS `TXT` record for the domain in question, with the value `Preload List Validation for [domain name]: [token goes here]`
