@@ -47,7 +47,7 @@ There are various reasons site operators might not be able to meet the automated
 
 ## Requirements for manual HSTS entries
 
-Each entry in the preload list takes up space in the browser binary, and each manual requires manual maintenance work (must be added by hand, and can't be pruned automatically). Therefore, we need to be conservative about allowing exceptions:
+Each entry in the preload list takes up space in the browser binary, and each manual entry requires manual maintenance work (must be added by hand, and can't be pruned automatically). Therefore, we need to be conservative about allowing exceptions:
 
 - Preloading the site should have some benefit to users. Good examples of this are:
   - Sites with many users.
