@@ -71,7 +71,7 @@ The following are NOT valid reasons:
 
 - Skipping any requirements for performance reasons. (It is possible to write a performant site that meets all requirements).
   - In particular, we will not support waiving a `redirects.http.first_redirect.insecure` error for any new entries until [Chromium issue #626180](https://bugs.chromium.org/p/chromium/issues/detail?id=626180) has a solution.
-- A site operator wants to preload a domain without `includeSubDomains`, and cannot provide an example of a subdomain that is not ready for preloading (must include a good technical reason for why supporting HTTPS for it is difficult).
+- A site operator wants to preload a domain without `includeSubDomains`, and cannot provide an example of a subdomain that is not ready for preloading (along with include a good technical reason for why supporting HTTPS for it is difficult).
 - The site is not publicly accessible to most browser end-users for the same reason the scanner can't access it (e.g. internal corporate sites at small companies, sites without public DNS records).
 - A site operator doesn't want to meet certain requirements, and cannot articulate why.
 
