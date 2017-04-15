@@ -61,7 +61,7 @@ A site should also pass as many requirement as possible, with a specific reason 
 
 Examples of valid reasons:
 
-- An old site can't move their top domain to `includeSubDomains` at once, and temporary wants to preload sensitive subdomains. (In this case, it's also fine to add an entry for the eTLD+1 without `includeSubDomains`)
+- A large, old site can't move their top domain to `includeSubDomains` at once, and temporary wants to preload sensitive subdomains. (In this case, it's also fine to add an entry for the eTLD+1 without `includeSubDomains`.)
 - The preload list scanner has a bug that prevents connecting to a domain. (It was [incompatible with some HTTP/2 sites](https://github.com/chromium/hstspreload.org/issues/57) for half a year.) In this case, if Chrome and [SSL Labs](https://www.ssllabs.com/ssltest/) can connect to the site and verify that it has reasonable modern TLS support, the requirements can be checked manually. Sometimes running `hstspreload +d` locally on Mac/Linux allows checking domains that the live `hstspreload.org` site fails on.
 - The public suffix list data used by the requirements scanner is stale, and we need to waive a spurious `internal.domain.name.cannot_compute_etld1` error.
 - A university department wants to preload their subdomain even if the university domain is not an eTLD+1.
