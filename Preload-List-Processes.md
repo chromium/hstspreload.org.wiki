@@ -45,6 +45,8 @@ We strongly encourage site operators to preload using the automated form at http
 
 There are various reasons site operators might not be able to meet the automated requirements. Usually, the site *should* be updated to meet them, but sometimes we need to accommodate exceptions.
 
+New manual entries (or manual edits to existing bulk entries) should be placed in the section with the end comment `END OF MANUAL ENTRIES`.
+
 ## Requirements for manual HSTS entries
 
 Each entry in the preload list takes up space in the browser binary, and each manual entry requires manual maintenance work (must be added by hand, and can't be pruned automatically). Therefore, we need to be conservative about allowing exceptions:
@@ -80,7 +82,9 @@ The following are NOT valid reasons:
 Removal requests are sent to [the contact address at the bottom of hstspreload.org](https://hstspreload.org/#contact). People with `@chromium.org` can access these [in the corresponding Google Group](
 https://groups.google.com/a/chromium.org/forum/#!forum/hstspreload). The preload list maintainer should subscribe and respond to these emails regularly.
 
-If a domain passes the removal requirements, it can be removed from the preload list using the `Updating the Chromium preload list` steps above. Until [Chromium issue #595493](https://bugs.chromium.org/p/chromium/issues/detail?id=595493) is fixed, the removals for a given Chromium release should be batched once per release, and landed immediately before the additions for that release. If the removal commit is a *clean merge* into the previous release, also merge it into the previous release as soon as it has baked on Canary.
+If a domain passes the removal requirements, it can be removed from the preload list using the `Updating the Chromium preload list` steps above. Until [Chromium issue #595493](https://bugs.chromium.org/p/chromium/issues/detail?id=595493) is fixed, the removals for a given Chromium release should be batched once per release, and landed immediately before the additions for that release. If the removal commit is a *clean merge* into the previous release, also merge it into the previous release as soon as it has baked on Canary. (For an example, see [the merge from M58 to M57](https://bugs.chromium.org/p/chromium/issues/detail?id=698067). See [`git-drover`](http://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/git-drover.html) for instructions on how to use the merge tool.)
+
+Traditionally, removal reasons for all domains are placed in the commit message, and attached to [crbug.com/527947](https://bugs.chromium.org/p/chromium/issues/detail?id=527947).
 
 ## Removal Requirements
 
