@@ -113,7 +113,7 @@ HPKP preloading requests are rare. There are no restrictions on who can request 
 
 - the pins do not propagate to other browsers, 
 - we do not advertise preloaded pinning widely because it can completely break a site in Chrome (this [happened with crypto.cat](https://bugs.chromium.org/p/chromium/issues/detail?id=446240)), and
-- we do not want support emergency Chrome fixes for sites that break like this.
+- we do not support emergency Chrome fixes for sites that break like this.
 
 You can find an example of a recent HPKP preload addition for `swehackCom` as part of <https://codereview.chromium.org/2008043003> .
 
