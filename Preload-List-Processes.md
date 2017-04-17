@@ -140,12 +140,10 @@ We prefer pinning domains with many users and security-savvy development teams, 
 
 To validate the request for a domain using DNS:
 
-1. Generate a random token:
+1. Generate a random token and ask the requester to add a temporary DNS `TXT` record for the domain in question, with the value `Preload List Validation for [domain name]: [token goes here]`
 
-Command:
+Command to generate a `TXT` value:
 
-    openssl rand -hex 16
-
-2. Ask the requester to add a temporary DNS `TXT` record for the domain in question, with the value `Preload List Validation for [domain name]: [token goes here]`
+    echo -n "Enter domain: " ; read DOMAIN ; echo "Preload List Validation for ${DOMAIN}: $(openssl rand -hex 16)"
 
 Note that since DNS responses are generally not authenticated using a strong security mechanism, verifying headers over HTTPS is preferred whenever possible.
