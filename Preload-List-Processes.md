@@ -144,6 +144,8 @@ To validate the request for a domain using DNS:
 
 Command to generate a `TXT` value:
 
-    echo -n "Enter domain: " ; read DOMAIN ; echo "Preload List Validation for ${DOMAIN}: $(openssl rand -hex 16)"
+    echo -n "Enter domain: " ; \
+      read DOMAIN ;
+      echo "Preload List Validation for ${DOMAIN}: $(openssl rand -hex 16)"
 
 Note that since DNS responses are generally not authenticated using a strong security mechanism, verifying headers over HTTPS is preferred whenever possible.
