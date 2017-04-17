@@ -105,7 +105,11 @@ The Chromium preload list includes experimental security mechanisms like `expect
 
 ## Requirements for preloading misc. security mechanisms
 
-If there is no standardized header for new security mechanism, we want to avoid creating a de facto standard. Use DNS validation for now.
+For `Expect-CT`, the following header must be sent over HTTPS:
+
+    Expect-CT: preload
+
+We don't have an `Expect-Staple` header yet, and we want to avoid creating a de facto standard. Use DNS validation for now. (The same would apply to any new mechanisms.)
 
 # Preloaded HPKP (pinning) entries
 
