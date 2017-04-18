@@ -1,3 +1,10 @@
+This document assumes familiarity with the Chromium HSTS preload list. For background, see:
+
+- https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security
+- https://www.chromium.org/hsts
+- https://hstspreload.org/
+- https://tools.ietf.org/html/rfc6797
+
 # Updating the Chromium preload list
 
 1. Edit [`net/http/transport_security_state_static.json`](https://cs.chromium.org/chromium/src/net/http/transport_security_state_static.json)
