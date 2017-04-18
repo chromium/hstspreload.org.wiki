@@ -7,6 +7,8 @@ This document assumes familiarity with the Chromium HSTS preload list. For backg
 
 # Updating the Chromium preload list
 
+This requires a full [Chromium checkout](https://chromium.googlesource.com/chromium/src/+/master/docs/#Checking-Out-and-Building)
+
 1. Edit [`net/http/transport_security_state_static.json`](https://cs.chromium.org/chromium/src/net/http/transport_security_state_static.json)
 2. Re-generate the binary data in `transport_security_state_static.h`:
 
