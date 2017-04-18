@@ -97,7 +97,7 @@ Traditionally, removal reasons for all domains are placed in the commit message,
 
 ## Removal Requirements
 
-The [preferred way to validate a removal request](https://hstspreload.org/#removal) is to check that the site is no longer asking to be preloaded. Since headers sometimes get dropped due to bugs, we currently require that the response from the root path includes a `Strict-Transport-Security` header that is valid, but does *not* include the `preload` directive.
+The [preferred way to validate a removal request](https://hstspreload.org/#removal) is to check that the site is no longer asking to be preloaded. Since headers sometimes get dropped (temporarily) due to bugs, we currently require that the response from the root path includes a `Strict-Transport-Security` header that is valid, but does *not* include the `preload` directive.
 
 This can be checked using the `hstspreload` commandline tool as follows:
 
