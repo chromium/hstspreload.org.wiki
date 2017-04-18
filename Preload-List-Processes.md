@@ -136,7 +136,7 @@ Since these are rare, they are judged on a case-by-case basis. The following req
 
 - The site operator understands:
   - How to generate and use a [leaf key backup pin](https://scotthelme.co.uk/guidance-on-setting-up-hpkp/#pinningtheleaf).
-  - Changing to certificate outside the pinset will completely prevent users in Chrome from accessing the site.
+  - Changing to a certificate chain outside the pinset will completely prevent users in Chrome from accessing the site.
   - Removing a preloaded pinset will take several months.
 - If the site operator does not find it too risky for them, the site should be serving a `Public-Key-Pins` header with the pinset they want to pin in Chrome.
 - The request comes from the site operator.
