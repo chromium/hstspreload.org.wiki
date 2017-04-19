@@ -108,17 +108,21 @@ If a site does not support HTTPS at all anymore, there are alternative methods o
 - DNS validation (see below).
 - An email sent to the `whois` contact email address (and no one else) asking the site owner to verify the request.
 
-# Preloading misc. security mechanisms
+# Preloading other security mechanisms
 
-The Chromium preload list includes experimental security mechanisms like `expect_ct` and `expect_staple`. Our rough policy right now is to accept roughly the first 100 domains requested for each mechanism. (If we reach 100 domains for a given mechanism, we should evaluate whether the mechanism in its current form warrants support for preloading many more domains.)
+The Chromium preload list includes experimental security mechanisms like `expect_ct` and `expect_staple`. These experiments usually begin by adding domains to the preload list, which lets us test them in situations with known site operators who can give us feedback about risks or issues. (This is similar to [origin trials](https://www.chromestatus.com/feature/6331324939894784) in Chrome. However, origin trial tokens are received significantly after the TLS handshake, and the preload list already has the right plumbing for these mechanisms.)
 
-## Requirements for preloading misc. security mechanisms
+Our rough policy right now is to accept roughly the first 100 domains requested for each mechanism. If we reach 100 domains for a given mechanism, we should evaluate whether the mechanism in its current form warrants support for preloading many more domains.
+
+## Requirements for preloading `Expect-CT`
 
 For `Expect-CT`, the following header must be sent over HTTPS:
 
     Expect-CT: preload
 
-We don't have an `Expect-Staple` header yet, and we want to avoid creating a de facto standard. Use DNS validation for now. (The same would apply to any new mechanisms.)
+## Requirements for preloading `Expect-Staple`
+
+We don't have an `Expect-Staple` header yet, and we want to avoid creating a de facto standard. Use DNS validation for now. (The same would also apply to any new mechanisms in the future.)
 
 # Preloaded HPKP (pinning) entries
 
