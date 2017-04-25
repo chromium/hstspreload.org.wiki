@@ -112,7 +112,7 @@ If a site does not support HTTPS at all anymore, there are alternative methods o
 
 The Chromium preload list includes experimental security mechanisms like `expect_ct` and `expect_staple`. These experiments usually begin by adding domains to the preload list, which lets us test them in situations with known site operators who can give us feedback about risks or issues. (This is similar to [origin trials](https://www.chromestatus.com/feature/6331324939894784) in Chrome. However, origin trial tokens are received significantly after the TLS handshake, and the preload list already has the right plumbing for these mechanisms.)
 
-Our rough policy right now is to accept roughly the first 100 domains requested for each mechanism. If we reach 100 domains for a given mechanism, we should evaluate whether the mechanism in its current form warrants support for preloading many more domains.
+Our policy right now is to accept roughly the first 100 domains requested for each mechanism. If we reach 100 domains for a given mechanism, we should evaluate whether the mechanism in its current form warrants support for preloading many more domains.
 
 ## Requirements for preloading `Expect-CT`
 
