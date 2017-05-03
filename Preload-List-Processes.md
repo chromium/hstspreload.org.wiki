@@ -66,7 +66,7 @@ Each entry in the preload list takes up space in the browser binary, and each ma
 - There should be a *technical* reason the site can't meet the automated requirements.
 - Unless there is high user benefit, we should not preload a large number of subdomains for a given domain. (Keep in mind: each byte added to Chrome generates gigabytes of global download bandwidth for every future release).
 
-A site should also pass as many requirement as possible, with a specific reason for each requirement that cannot be met. To check requirements, use the form at [`hstspreload.org`](https://hstspreload.org), or use the commandline tool:
+A site should also pass as many requirements as possible, with a specific reason for each requirement that cannot be met. To check requirements, use the form at [`hstspreload.org`](https://hstspreload.org), or use the commandline tool:
 
     hstspreload preloadabledomain example.com
 
