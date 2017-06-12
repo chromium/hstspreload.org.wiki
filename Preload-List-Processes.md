@@ -83,21 +83,21 @@ The following are NOT valid reasons:
 - Skipping any requirements for performance reasons. (It is possible to write a performant site that meets all requirements).
   - In particular, we will not support waiving a `redirects.http.first_redirect.insecure` error for any new entries until [Chromium issue #626180](https://bugs.chromium.org/p/chromium/issues/detail?id=626180) has a solution.
 - A site operator wants to preload a domain without `includeSubDomains`, and cannot provide an example of a subdomain that is not ready for preloading (along with a good technical reason for why supporting HTTPS for it is difficult).
-- The site is not publicly accessible to most browser end-users for the same reason the scanner can't access it (e.g. internal corporate sites at small companies, sites without public DNS records).
+- The site is not publicly accessible to most browser end-users for the same reason the scanner can't access it (e.g. internal corporate sites, sites without public DNS records).
 - A site operator doesn't want to meet certain requirements, and cannot articulate why.
 
 # Removals
 
-Removal requests are sent to [the contact address at the bottom of hstspreload.org](https://hstspreload.org/#contact). People with `@chromium.org` can access these [in the corresponding Google Group](
+Removal requests are sent to [the contact address at the bottom of hstspreload.org](https://hstspreload.org/#contact). People with `@chromium.org` accounts can access these [in the corresponding Google Group](
 https://groups.google.com/a/chromium.org/forum/#!forum/hstspreload). The preload list maintainer should subscribe and respond to these emails regularly.
 
-If a domain passes the removal requirements, it can be removed from the preload list using the `Updating the Chromium preload list` steps above. Until [Chromium issue #595493](https://bugs.chromium.org/p/chromium/issues/detail?id=595493) is fixed, the removals for a given Chromium release should be batched once per release, and landed immediately before the additions for that release. If the removal commit is a *clean merge* into the previous release, also merge it into the previous release as soon as it has baked on Canary. (For an example, see [the merge from M58 to M57](https://bugs.chromium.org/p/chromium/issues/detail?id=698067). See [`git-drover`](http://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/git-drover.html) for instructions on how to use the merge tool.)
+If a domain passes the removal requirements, it can be removed from the preload list using the `Updating the Chromium preload list` steps above. We have also historically merged removals into the beta branch fairly close to stable release, but the policy for that is still not standardized. (For a historical example, see [the merge from M58 to M57](https://bugs.chromium.org/p/chromium/issues/detail?id=698067). See [`git-drover`](http://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/git-drover.html) for instructions on how to use the merge tool.)
 
 Traditionally, removal reasons for all domains are placed in the commit message, and attached to [crbug.com/527947](https://bugs.chromium.org/p/chromium/issues/detail?id=527947).
 
 ## Removal Requirements
 
-The [preferred way to validate a removal request](https://hstspreload.org/#removal) is to check that the site is no longer asking to be preloaded. Since headers sometimes get dropped (temporarily) due to bugs, we currently require that the response from the root path includes a `Strict-Transport-Security` header that is valid, but does *not* include the `preload` directive.
+The [preferred way to validate a removal request](https://hstspreload.org/#removal) is to check that the site is no longer asking to be preloaded. Since headers sometimes get dropped (temporarily) due to bugs, we currently require that the response from the root path *includes* a `Strict-Transport-Security` header that is valid, but *does not include* the `preload` directive.
 
 This can be checked using the `hstspreload` commandline tool as follows:
 
@@ -110,7 +110,7 @@ If a site does not support HTTPS at all anymore, there are alternative methods o
 
 # Preloading other security mechanisms
 
-The Chromium preload list includes experimental security mechanisms like `expect_ct` and `expect_staple`. These experiments usually begin by adding domains to the preload list, which lets us test them in situations with known site operators who can give us feedback about risks or issues. (This is similar to [origin trials](https://www.chromestatus.com/feature/6331324939894784) in Chrome. However, origin trial tokens are received significantly after the TLS handshake, and the preload list already has the right plumbing for these mechanisms.)
+The Chromium preload list includes experimental security mechanisms like `expect_ct` and `expect_staple`. These experiments usually begin by adding domains to the preload list, which lets us test them in situations with site operators who can give us feedback about risks or issues. (This is similar to [origin trials](https://www.chromestatus.com/feature/6331324939894784) in Chrome. However, origin trial tokens are received after the TLS handshake, and it has been historically convenient to adapt the preload list instead.)
 
 Our policy right now is to accept roughly the first 100 domains requested for each mechanism. If we reach 100 domains for a given mechanism, we should evaluate whether the mechanism in its current form warrants support for preloading many more domains.
 
