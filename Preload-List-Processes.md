@@ -7,27 +7,11 @@ This document assumes familiarity with the Chromium HSTS preload list. For backg
 
 # Updating the Chromium preload list
 
-This requires a full [Chromium checkout](https://chromium.googlesource.com/chromium/src/+/master/docs/#Checking-Out-and-Building).
+This requires editing [`net/http/transport_security_state_static.json`](https://cs.chromium.org/chromium/src/net/http/transport_security_state_static.json) in a [Chromium checkout](https://chromium.googlesource.com/chromium/src/+/master/docs/#Checking-Out-and-Building). See [this gist](https://gist.github.com/lgarron/73cf22ed381ef9786739ee5abd816c59) for how to do an efficient partial checkout of just the folder that contains the preload list.
 
-1. Edit [`net/http/transport_security_state_static.json`](https://cs.chromium.org/chromium/src/net/http/transport_security_state_static.json)
-2. Re-generate the binary data in `transport_security_state_static.h`:
+The list should be updated with entries from https://hstspreload.org/api/v2/pending at least once once per Chromium release. This change should include bulk entries as well as any manual additions or edits.
 
-Commands:
-
-    ninja -C out/Release transport_security_state_generator
-    ./out/Release/domain_security_preload_generator
-      net/http/transport_security_state_static.json
-      net/http/transport_security_state_static.pins
-      net/tools/domain_security_preload_generator/resources/transport_security_state_static.template
-      net/http/transport_security_state_static.h
-
-Until [Chromium issue #595493](https://bugs.chromium.org/p/chromium/issues/detail?id=595493) is fixed, this should be done once per Chromium release, just before branch. This change should include bulk entries as well as any manual additions or edits.
-
-3. Upload the CL.
-
-Command:
-
-    git cl upload --gerrit
+See https://www.chromium.org/developers/contributing-code for instructions on how to contribute to Chromium.
 
 # Bulk HSTS entries
 
