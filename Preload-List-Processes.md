@@ -108,6 +108,15 @@ For `Expect-CT`, the following header must be sent over HTTPS:
 
 We don't have an `Expect-Staple` header yet, and we want to avoid creating a de facto standard. Use DNS validation for now. (The same would also apply to any new mechanisms in the future.)
 
+## report-uri.io
+
+Scott Helme will be sending Chromium CLs for new `report-uri.io` customers.
+DNS entries of the following form will be expected for these entries:
+
+    $ dig -t TXT example.com
+    ...
+    example.com.    ...   "Please preload example.com for [Expect-CT/Expect-Staple/Expect-CT and Expect-Staple] using [subdomain].report-uri.io"
+
 # Preloaded HPKP (pinning) entries
 
 HPKP preloading requests are rare. There are no restrictions on who can request to be pinned in Chrome, but:
