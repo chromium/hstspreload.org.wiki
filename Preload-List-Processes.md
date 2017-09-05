@@ -110,8 +110,8 @@ We don't have an `Expect-Staple` header yet, and we want to avoid creating a de 
 
 ## report-uri.io
 
-Scott Helme will be sending Chromium CLs for new [https://report-uri.io/](report-uri.io) customers.
-DNS entries of the following form will be expected for these entries:
+In the short term, Scott Helme will be sending Chromium CLs on behalf of [report-uri.io](https://report-uri.io/) customers.
+DNS validation of the following form will be expected for these entries:
 
     $ dig -t TXT example.com
     ...
