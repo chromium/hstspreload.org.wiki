@@ -83,16 +83,16 @@ We have also historically merged removals into the beta branch fairly close to s
 
 ## Removal Requirements
 
-The [preferred way to validate a removal request](https://hstspreload.org/#removal) is to check that the site is no longer asking to be preloaded. Since headers sometimes get dropped (temporarily) due to bugs, we currently require that the response from the root path *includes* a `Strict-Transport-Security` header that is valid, but *does not include* the `preload` directive.
+Removal requirements are documented at: https://hstspreload.org/removal/
 
-This can be checked using the `hstspreload` commandline tool as follows:
+The removal requirements can also be checked using the `hstspreload` commandline tool as follows:
 
     hstspreload removabledomain example.com
 
 If a site does not support HTTPS at all anymore, there are alternative methods of validation. These should be avoided when possible, especially if the site still responds over HTTPS or if it appears to be a high-profile domain.
 
 - DNS validation (see below).
-- An email sent to the `whois` contact email address (and no one else) asking the site owner to verify the request.
+- An email sent to the `whois` technical contact email address (and no one else) asking the site owner to verify the request.
 
 # Preloading other security mechanisms
 
