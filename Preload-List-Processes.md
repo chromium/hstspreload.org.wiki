@@ -77,9 +77,9 @@ The recommended removal process is to use the form at [hstspreload.org/removal/]
 For cases not served by the form, removal requests are sent to [the contact address at the bottom of hstspreload.org](https://hstspreload.org/#contact). People with `@chromium.org` accounts can access these [in the corresponding Google Group](
 https://groups.google.com/a/chromium.org/forum/#!forum/hstspreload). The preload list maintainer should subscribe and respond to these emails regularly.
 
-If a domain passes the removal requirements, it can be removed from the preload list using the `Updating the Chromium preload list` steps above. We have also historically merged removals into the beta branch fairly close to stable release, but the policy for that is still not standardized. (For a historical example, see [the merge from M58 to M57](https://bugs.chromium.org/p/chromium/issues/detail?id=698067). See [`git-drover`](http://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/git-drover.html) for instructions on how to use the merge tool.)
+If a domain passes the removal requirements, it can be removed from the preload list using the `Updating the Chromium preload list` steps above.
 
-Traditionally, removal reasons for all domains are placed in the commit message, and attached to [crbug.com/527947](https://bugs.chromium.org/p/chromium/issues/detail?id=527947). However, we're not learning a lot from these reasons anymore, and the removal form does not require a reason.
+We have also historically merged removals into the beta branch fairly close to stable release, but we no longer do this unless a special situation calls for it. (For a historical example, see [the merge from M58 to M57](https://bugs.chromium.org/p/chromium/issues/detail?id=698067). See [`git-drover`](http://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/git-drover.html) for instructions on how to use the merge tool.)
 
 ## Removal Requirements
 
