@@ -15,13 +15,24 @@ See https://www.chromium.org/developers/contributing-code for instructions on ho
 
 # Bulk HSTS entries
 
-In order to add pending domains from [`hstspreload.org/api/v2/pending`](https://hstspreload.org/api/v2/pending):
+`roll_preload_list.py` handles [pending bulk removals](https://hstspreload.org/api/v2/pending-removal) and  [pending bulk additions](https://hstspreload.org/api/v2/pending):
 
-1. Install the `hstspreload` commandline tool.
+    # Get the latest tools.
+    go get -u github.com/chromium/hstspreload.org/...
 
-Command:
+    # Modify folder to taste.
+    SCAN_FOLDER_TODAY="$HOME/hstspreload-scans/"$(date "+%Y-%m-%d")
+    mkdir -p "$SCAN_FOLDER_TODAY"
+    hstspreload scan-pending | tee "$SCAN_FOLDER_TODAY/pending.json"
 
-    go get github.com/chromium/hstspreload/...
+    cd chromium/src
+    python \
+      "$GOPATH/src/github.com/chromium/hstspreload.org/scripts/roll_preload_list.py" \
+      "net/http/transport_security_state_static.json" \
+      "$SCAN_FOLDER_TODAY/pending.json" \
+      "$SCAN_FOLDER_TODAY/rejections.json"
+
+Ideally, the domains in `rejections.json` should be set to `rejected` at hstspreload.org, but this is not automated yet.
 
 2. Scan pending domains for requirements.
 
