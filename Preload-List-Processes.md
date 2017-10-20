@@ -13,7 +13,7 @@ The list should be updated with entries from https://hstspreload.org/api/v2/pend
 
 See https://www.chromium.org/developers/contributing-code for instructions on how to contribute to Chromium.
 
-# Bulk HSTS entries
+# Updating Bulk HSTS entries
 
 `roll_preload_list.py` handles [pending bulk removals](https://hstspreload.org/api/v2/pending-removal) and  [pending bulk additions](https://hstspreload.org/api/v2/pending):
 
