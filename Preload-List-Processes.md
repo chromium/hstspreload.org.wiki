@@ -34,6 +34,8 @@ See https://www.chromium.org/developers/contributing-code for instructions on ho
 
 Ideally, the domains in `rejections.json` should be set to `rejected` at hstspreload.org, but this is not automated yet.
 
+We hope to automate this whole process some date: [crbug.com/736188](https://crbug.com/736188)
+
 2. Scan pending domains for requirements.
 
 Command:
