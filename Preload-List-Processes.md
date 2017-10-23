@@ -36,15 +36,6 @@ Ideally, the domains in `rejections.json` should be set to `rejected` at hstspre
 
 We hope to automate this whole process some date: [crbug.com/736188](https://crbug.com/736188)
 
-2. Scan pending domains for requirements.
-
-Command:
-
-    hstspreload scan-pending
-
-3. Take all domains that have an empty list of errors, and add them before the `END OF BULK ENTRIES` section of [`net/http/transport_security_state_static.json`](https://cs.chromium.org/chromium/src/net/http/transport_security_state_static.json) in alphabetical order.
-4. Update the binary data using the steps in the `Updating the Chromium preload list` section.
-
 # Manual HSTS entries
 
 We strongly encourage site operators to preload using the automated form at https://hstspreload.org/ – it instantly checks for requirements and best-practices, and allows submitting entries directly. At a rate approaching thousands of submissions per month, this also saves a lot of email for the preload list maintainer.
