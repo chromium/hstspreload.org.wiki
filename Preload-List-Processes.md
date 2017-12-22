@@ -42,7 +42,7 @@ We strongly encourage site operators to preload using the automated form at http
 
 There are various reasons site operators might not be able to meet the automated requirements. Usually, the site *should* be updated to meet them, but sometimes we need to accommodate exceptions.
 
-New manual entries (or manual edits to existing bulk entries) should be placed in the section with the end comment `END OF MANUAL ENTRIES`.
+New manual entries (or manual edits to existing bulk entries) should be placed in the appropriate subsection of the section with the end comment `END OF MANUAL CUSTOM ENTRIES`.
 
 ## Requirements for manual HSTS entries
 
