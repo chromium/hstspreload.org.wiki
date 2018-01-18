@@ -34,7 +34,7 @@ See https://www.chromium.org/developers/contributing-code for instructions on ho
 
 Ideally, the domains in `rejections.json` should be set to `rejected` at hstspreload.org, but this is not automated yet.
 
-We hope to automate this whole process some date: [crbug.com/736188](https://crbug.com/736188)
+We hope to automate this whole process some day: [crbug.com/736188](https://crbug.com/736188)
 
 # Manual HSTS entries
 
