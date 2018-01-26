@@ -100,53 +100,11 @@ If a site does not support HTTPS at all anymore, there are alternative methods o
 
 # Preloading other security mechanisms
 
-The Chromium preload list includes experimental security mechanisms like `expect_ct` and `expect_staple`. These experiments usually begin by adding domains to the preload list, which lets us test them in situations with site operators who can give us feedback about risks or issues. (This is similar to [origin trials](https://www.chromestatus.com/feature/6331324939894784) in Chrome. However, origin trial tokens are received after the TLS handshake, and it has been historically convenient to adapt the preload list instead.)
-
-Our policy right now is to accept roughly the first 100 domains requested for each mechanism. If we reach 100 domains for a given mechanism, we should evaluate whether the mechanism in its current form warrants support for preloading many more domains.
-
-## Requirements for preloading `Expect-CT`
-
-For `Expect-CT`, the following header must be sent over HTTPS:
-
-    Expect-CT: preload
-
-## Requirements for preloading `Expect-Staple`
-
-We don't have an `Expect-Staple` header yet, and we want to avoid creating a de facto standard. Use DNS validation for now. (The same would also apply to any new mechanisms in the future.)
-
-## report-uri.io
-
-In the short term, Scott Helme will be sending Chromium CLs on behalf of [report-uri.io](https://report-uri.io/) customers.
-DNS validation of the following form will be expected for these entries:
-
-    $ dig -t TXT example.com
-    ...
-    example.com.    ...   "Please preload example.com for [Expect-CT/Expect-Staple/Expect-CT and Expect-Staple] using [subdomain].report-uri.io"
+Chromium is no longer accepting preloads of `expect_ct` and `expect_staple`. 
 
 # Preloaded HPKP (pinning) entries
 
-HPKP preloading requests are rare. There are no restrictions on who can request to be pinned in Chrome, but:
-
-- the pins do not propagate to other browsers, 
-- we do not advertise preloaded pinning widely because it can completely break a site in Chrome (this [happened with crypto.cat](https://bugs.chromium.org/p/chromium/issues/detail?id=446240)), and
-- we do not support emergency Chrome fixes for sites that break like this.
-
-You can find an example of a recent HPKP preload addition for `swehackCom` as part of <https://codereview.chromium.org/2008043003> .
-
-## Preloaded HPKP requirements
-
-Since these are rare, they are judged on a case-by-case basis. The following requirements apply:
-
-- The site operator understands:
-  - How to generate and use a [leaf key backup pin](https://scotthelme.co.uk/guidance-on-setting-up-hpkp/#pinningtheleaf).
-  - Changing to a certificate chain outside the pinset will completely prevent users in Chrome from accessing the site.
-  - Removing a preloaded pinset will take several months.
-- If the site operator does not find it too risky for them, the site should be serving a `Public-Key-Pins` header with the pinset they want to pin in Chrome.
-- The request comes from the site operator.
-  - If the site is serving a `Public-Key-Pins` header, this should be done by adding the `preload` directive to it.
-  - Else, DNS validation (see below) is okay.
-
-We prefer pinning domains with many users and security-savvy development teams, but we also allow more casual web security enthusiasts to pin a moderate number of domains.
+With the upcoming [deprecation of HPKP in Chrome](https://groups.google.com/a/chromium.org/forum/m/#!msg/blink-dev/he9tr7p3rZ8/eNMwKPmUBAAJ), the Chrome team has stopped accepting new sites for HPKP preloading.
 
 # DNS Validation
 
