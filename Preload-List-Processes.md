@@ -100,11 +100,9 @@ If a site does not support HTTPS at all anymore, there are alternative methods o
 
 # Preloading other security mechanisms
 
-Chromium is no longer accepting preloads of `expect_ct` and `expect_staple`. 
+Chromium is no longer accepting preloads of `expect_ct` and `expect_staple`.
 
-# Preloaded HPKP (pinning) entries
-
-With the upcoming [deprecation of HPKP in Chrome](https://groups.google.com/a/chromium.org/forum/m/#!msg/blink-dev/he9tr7p3rZ8/eNMwKPmUBAAJ), the Chrome team has stopped accepting new sites for HPKP preloading.
+Chromium is not accepting new pinsets for HPKP preloading.
 
 # DNS Validation
 
