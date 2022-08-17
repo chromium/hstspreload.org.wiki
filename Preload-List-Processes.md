@@ -18,7 +18,7 @@ See https://www.chromium.org/developers/contributing-code for instructions on ho
 `roll_preload_list.py` handles [pending bulk removals](https://hstspreload.org/api/v2/pending-removal) and  [pending bulk additions](https://hstspreload.org/api/v2/pending):
 
     # Get the latest tools.
-    go get -u github.com/chromium/hstspreload.org/...
+    git clone https://github.com/chromium/hstspreload.org $HOME/hstspreload.org
 
     # Modify folder to taste.
     SCAN_FOLDER_TODAY="$HOME/hstspreload-scans/"$(date "+%Y-%m-%d")
