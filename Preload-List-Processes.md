@@ -26,8 +26,9 @@ See https://www.chromium.org/developers/contributing-code for instructions on ho
     hstspreload scan-pending | tee "$SCAN_FOLDER_TODAY/pending.json"
 
     cd chromium/src
-    python \
-      "$GOPATH/src/github.com/chromium/hstspreload.org/scripts/roll_preload_list.py" \
+    # Replace $HOME/hstspreload.org with the path to your checkout.
+    python3 \
+      "$HOME/hstspreload.org/scripts/roll_preload_list.py" \
       "net/http/transport_security_state_static.json" \
       "$SCAN_FOLDER_TODAY/pending.json" \
       "$SCAN_FOLDER_TODAY/rejections.json"
@@ -83,7 +84,7 @@ https://groups.google.com/a/chromium.org/forum/#!forum/hstspreload). The preload
 
 If a domain passes the removal requirements, it can be removed from the preload list using the `Updating the Chromium preload list` steps above.
 
-We have also historically merged removals into the beta branch fairly close to stable release, but we no longer do this unless a special situation calls for it. (For a historical example, see [the merge from M58 to M57](https://bugs.chromium.org/p/chromium/issues/detail?id=698067). See [`git-drover`](http://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/git-drover.html) for instructions on how to use the merge tool.)
+We have also historically merged removals into the beta branch fairly close to stable release, but we no longer do this unless a special situation calls for it. (For a historical example, see [the merge from M58 to M57](https://bugs.chromium.org/p/chromium/issues/detail?id=698067).)
 
 ## Removal Requirements
 
