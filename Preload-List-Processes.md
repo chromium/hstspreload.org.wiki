@@ -15,6 +15,8 @@ See https://www.chromium.org/developers/contributing-code for instructions on ho
 
 # Updating Bulk HSTS entries
 
+For more detailed instructions, see [go/hsts-playbook-internal](https://goto.google.com/hsts-playbook-internal) (Google-only link).
+
 `roll_preload_list.py` handles [pending bulk removals](https://hstspreload.org/api/v2/pending-removal) and  [pending bulk additions](https://hstspreload.org/api/v2/pending):
 
     # Get the latest tools.
